@@ -1,73 +1,43 @@
-# React + TypeScript + Vite
+<div align="center">
+  <img src="https://media.giphy.com/media/dW6yIhxH6hIfkFhP2y/giphy.gif" width="100%" height="250" style="object-fit: cover; border-radius: 8px;" />
+  
+  <br />
+  
+  # ⚡ LORITH.SYS | [CORE_ENGINEER]
+  **A HIGH-OCTANE BRUTALIST PORTFOLIO BUILT ON RAW DATA**
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+  <p align="center">
+    <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
+    <img src="https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" />
+    <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" />
+  </p>
 
-Currently, two official plugins are available:
+  ### 🌐 _SPECIALIZING IN GEN-AI, COMPUTER SCIENCE, AND COMPLEX DATA STRUCTURES_
+</div>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🔥 ENGINE STATUS: ACTIVE
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Welcome to my personal node graph. This is not just a digital resume; it is an unfiltered data stream mapping my future paths. Designed around an aggressive neon aesthetic, this portfolio strips away the fluff to present pure, brutalist functionality.
 
-## Expanding the ESLint configuration
+## 🚀 PROJECTS.DIR
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **PATHFINDER** - AI career advisor tailored for Indian students using raw data pipelines.
+- **EDULEGIS** - Scaling legal AI to decode and parse UGC/AICTE policies efficiently.
+- **GHOSTCHAT** - Local LLM architecture with zero cloud dependencies running natively.
+- **UNREAL MOCAP** - Skeletal data streaming through ZED camera hardware into Unreal Engine. 
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🔗 NETWORK PROTOCOLS
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Connect deeply directly into my active server. 
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/lorith-karthikeyan-balamurugan-a636b3323/)
+[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/lorith-ai)
+[![X](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/lxrith)
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
+<p align="center">
+  <i>© SUPER SYSTEM_ALL_RIGHTS_RESERVED // INDEPENDENT_NODE_OPERATOR</i>
+</p>
