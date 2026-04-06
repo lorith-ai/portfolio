@@ -1,9 +1,11 @@
+import { HyperText } from "./ui/HyperText";
+
 export function Navbar() {
   return (
     <nav className="fixed top-0 left-0 w-full z-[100] bg-black border-b-2 border-white mix-blend-difference">
       <div className="flex justify-between items-stretch h-16">
         <div className="px-6 flex items-center border-r-2 border-white bg-accent text-black font-bold text-xl">
-          L.KARTHIKEYAN.SYS [V1.0]
+          <HyperText>L.KARTHIKEYAN.SYS [V1.0]</HyperText>
         </div>
         <div className="hidden md:flex flex-1">
           <a

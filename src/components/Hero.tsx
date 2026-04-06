@@ -1,12 +1,25 @@
+import { HyperText } from "./ui/HyperText";
+import {
+  ScrollVelocityContainer,
+  ScrollVelocityRow,
+} from "./ui/ScrollVelocity";
+
 export function Hero() {
   return (
-    <section className="min-h-screen pt-32 pb-24 px-6 flex flex-col md:flex-row gap-0">
-      <div className="md:w-3/4 brutalist-border p-8 bg-black relative z-10">
-        <h1 className="text-[clamp(3rem,12vw,10rem)] font-bold leading-none mb-12 text-glitch">
-          LORITH
-          <br />
-          KARTHIKEYAN
-        </h1>
+    <section className="min-h-screen pt-32 pb-24 px-6 flex flex-col md:flex-row gap-0 overflow-hidden">
+      <div className="md:w-3/4 brutalist-border p-8 bg-black relative z-10 overflow-hidden">
+        <ScrollVelocityContainer className="text-[clamp(3rem,12vw,10rem)] font-bold leading-none mb-12 text-glitch flex flex-col items-start justify-start">
+          <ScrollVelocityRow baseVelocity={5} direction={1}>
+            <span className="mr-[clamp(1rem,4vw,3rem)] flex gap-4">
+              <HyperText>LORITH</HyperText>
+            </span>
+          </ScrollVelocityRow>
+          <ScrollVelocityRow baseVelocity={5} direction={-1}>
+            <span className="mr-[clamp(1rem,4vw,3rem)] flex gap-4">
+              <HyperText>KARTHIKEYAN</HyperText>
+            </span>
+          </ScrollVelocityRow>
+        </ScrollVelocityContainer>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 border-t-2 border-white pt-8">
           <div className="space-y-4">
             <span className="text-accent font-bold">[ENGINE_STATUS: ACTIVE]</span>
