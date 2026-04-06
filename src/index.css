@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/container-queries";
+
+@theme {
+  --color-accent: #FF4D00;
+  --color-b-black: #000000;
+  --color-b-white: #FFFFFF;
+  --color-b-gray: #1A1A1A;
+  --color-b-border: #222222;
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-body: "IBM Plex Mono", monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: -0.05em; /* tracking-tighter */
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+@layer utilities {
+  .brutalist-border {
+    border: 2px solid white;
+  }
+  .brutalist-shadow {
+    box-shadow: 6px 6px 0px var(--color-accent);
+  }
+  .text-glitch {
+    text-shadow: 2px 2px var(--color-accent);
+  }
+  .data-stream {
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+  }
+  .vertical-text {
+    writing-mode: vertical-rl;
+  }
+}
