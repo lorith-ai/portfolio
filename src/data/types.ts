@@ -61,5 +61,6 @@ export interface IndexEntry {
   stack: string;
   year: string;
   status: Status;
-  href?: string;
+  href?: string; // live site
+  repo?: string; // source code
 }

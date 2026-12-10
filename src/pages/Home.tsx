@@ -139,6 +139,11 @@ function MoreWork() {
                 <tr key={m.title}>
                   <th scope="row">
                     {m.href ? <External href={m.href}>{m.title}</External> : m.title}
+                    {m.repo && (
+                      <span className="index-code">
+                        <External href={m.repo}>Code</External>
+                      </span>
+                    )}
                   </th>
                   <td>
                     {m.what}

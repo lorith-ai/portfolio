@@ -81,10 +81,10 @@ main:focus { outline: none; }
 
 /* ---------- Header ---------- */
 .skip-link {
-  position: absolute; left: 1rem; top: -4rem; z-index: 60;
+  position: fixed; left: 1rem; top: 1rem; z-index: 60; transform: translateY(-300%);
   background: var(--color-ink); color: var(--color-paper); padding: 0.6rem 1rem; text-decoration: none;
 }
-.skip-link:focus { top: 1rem; }
+.skip-link:focus { transform: none; }
 
 .site-header {
   position: sticky; top: 0; z-index: 50;
@@ -232,6 +232,7 @@ main:focus { outline: none; }
 .index-table td:nth-child(2) { max-width: 46ch; }
 .index-table td:nth-child(4) { white-space: nowrap; }
 .index-table td:last-child { white-space: nowrap; padding-right: 0; }
+.index-code { display: block; font-weight: 400; font-size: 0.84rem; margin-top: 0.35rem; }
 .index-stack { display: block; color: var(--color-stone); font-size: 0.84rem; margin-top: 0.35rem; }
 
 @media (max-width: 760px) {

@@ -113,7 +113,6 @@ export const recognition: { what: string; detail: string }[] = [
   { what: "2nd place, SSN IEEE CIS Ideathon 2026", detail: "“The Sardine Protocol”: swarm intelligence (Boids, PSO, stigmergy, ant-colony routing) pitched for an assigned brief." },
   { what: "20th of 400 teams, THREX 2026", detail: "Hackathon placement." },
   { what: "EY Techathon 6.0", detail: "Reached round two with Vehicle Care AI." },
-  { what: "Smart India Hackathon 2026", detail: "OmniEye, video to 3D point cloud, as part of a team." },
 ];
 
 export interface ExpertiseArea {
