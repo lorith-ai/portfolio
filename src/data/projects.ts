@@ -83,7 +83,7 @@ export const projects: Project[] = [
       ],
       outcome: [
         "Both performers in each pilot take were solved to 3D and retargeted onto Unreal characters, and the matched-camera overlays line up with the footage.",
-        "The hero animation on this site's home page plays the raw triangulated keypoints from take B_02.",
+        "The live figure on this page plays the raw triangulated keypoints from take B_02.",
         "This is still an evaluation. I have not yet measured accuracy against the studio's commercial system, so I make no accuracy claims here.",
       ],
       next: [

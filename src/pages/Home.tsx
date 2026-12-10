@@ -1,20 +1,23 @@
-import { MocapFigure } from "../components/MocapFigure";
-import { External, Picture, StatusMark } from "../components/ui";
+import { useRef, type CSSProperties, type FocusEvent, type PointerEvent } from "react";
+import { Marquee } from "../components/Marquee";
+import { External, StatusMark } from "../components/ui";
+import { CardVisual } from "../components/WorkVisual";
 import { moreWork, projects } from "../data/projects";
 import { education, experience, expertise, filmWork, recognition, site } from "../data/site";
-import { Link } from "../lib/router";
 import { useMeta } from "../lib/meta";
+import { Link } from "../lib/router";
+
+const STATEMENT = "I build intelligent systems and the software that puts them to work: on set, on screen and on a laptop GPU.";
 
 export function Home() {
-  useMeta(
-    "Lorith Karthikeyan, AI/ML engineer",
-    site.description,
-    "/",
-  );
+  useMeta("Lorith Karthikeyan, AI/ML engineer", site.description, "/");
   return (
     <>
       <Hero />
-      <SelectedWork />
+      <Marquee className="band" text="Computer vision ✳ Local LLMs ✳ Virtual production ✳ Motion capture ✳ Full-stack products ✳" />
+      <Statement />
+      <Reel />
+      <Numbers />
       <MoreWork />
       <Film />
       <Experience />
@@ -25,91 +28,158 @@ export function Home() {
   );
 }
 
+/** A green screen with me keyed in front of my name. Scrolling pulls the key and reveals an Unreal set. */
 function Hero() {
+  const stage = useRef<HTMLDivElement>(null);
+  const frame = useRef(0);
+
+  // Pointer parallax: write CSS variables directly, no React re-render per move.
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const el = stage.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const mx = ((e.clientX - r.left) / r.width) * 2 - 1;
+    const my = ((e.clientY - r.top) / r.height) * 2 - 1;
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(() => {
+      el.style.setProperty("--mx", mx.toFixed(3));
+      el.style.setProperty("--my", my.toFixed(3));
+    });
+  };
+  const onLeave = () => {
+    stage.current?.style.setProperty("--mx", "0");
+    stage.current?.style.setProperty("--my", "0");
+  };
+
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div className="wrap hero-grid">
-        <h1 id="hero-title" className="hero-name">
-          <span>Lorith</span> <span>Karthikeyan</span>
+      <div className="hero-stage" ref={stage} onPointerMove={onMove} onPointerLeave={onLeave}>
+        <img className="hero-comp" src="/media/alibi-freightyard-0240.jpg" alt="" fetchPriority="low" />
+        <div className="hero-green" />
+        <h1 id="hero-title" className="sr-only">
+          Lorith Karthikeyan, AI/ML engineer and creative technologist
         </h1>
+        <p className="hero-name" aria-hidden="true">
+          LORITH
+        </p>
+        <img
+          className="hero-me"
+          src="/media/lorith-cutout.webp"
+          alt="Lorith Karthikeyan in sunglasses and a patterned shirt"
+          width={615}
+          height={852}
+          fetchPriority="high"
+        />
+        <p className="hero-front" aria-hidden="true">
+          KARTHIKEYAN
+        </p>
         <div className="hero-copy">
-          <p className="hero-statement">
-            I build intelligent systems and the software that puts them to work, from local LLM assistants and markerless motion
-            capture to compositing pipelines for film.
+          <p className="hero-step" aria-hidden="true">
+            <span className="s1">Plate. A green screen, a person.</span>
+            <span className="s2">Key. The green comes out.</span>
+            <span className="s3">Comp. An Unreal world goes in.</span>
           </p>
-          <p className="hero-sub">
-            AI/ML engineer and computer science undergraduate in Chennai. Lead AI Developer at Stage Unreal, a virtual production
-            studio, and co-founder of Blurokin.
-          </p>
-          <div className="actions">
-            <Link to="/#work" className="button button-solid">
+          <p className="hero-lede">AI/ML engineer and creative technologist. Lead AI Developer at Stage Unreal, co-founder of Blurokin.</p>
+          <div className="hero-actions">
+            <Link to="/#work" className="pill cta">
               See selected work
             </Link>
-            <a href={site.resume} className="button" download>
-              Download résumé (PDF)
+            <a href={site.resume} className="pill cta" download>
+              Résumé (PDF)
             </a>
           </div>
         </div>
-        <div className="hero-figure">
-          <MocapFigure />
-        </div>
+        <p className="hero-hint" aria-hidden="true">
+          Scroll to key it out
+        </p>
       </div>
     </section>
   );
 }
 
-function SelectedWork() {
+function Statement() {
+  const words = STATEMENT.split(" ");
   return (
-    <section id="work" className="section" aria-labelledby="work-title">
-      <div className="wrap">
-        <header className="section-head">
-          <h2 id="work-title">Selected work</h2>
-          <p>
-            Seven projects, ordered by how much engineering they hold. Each one opens into a case study with the architecture, the
-            problems that took longest, and what is still unfinished.
-          </p>
-        </header>
-        <ul className="work-list">
+    <section className="statement" aria-label="What I do">
+      <p>
+        {words.map((w, i) => {
+          const a = Math.round(10 + (i / words.length) * 40);
+          return (
+            <span key={i} className="word" style={{ "--r": `entry ${a}% cover ${a + 12}%` } as CSSProperties}>
+              {w}{" "}
+            </span>
+          );
+        })}
+      </p>
+    </section>
+  );
+}
+
+/** Selected work moves sideways while the page scrolls down. */
+function Reel() {
+  const section = useRef<HTMLElement>(null);
+
+  // Keyboard users tabbing through the reel: scroll so the focused card is in view.
+  const onFocus = (e: FocusEvent<HTMLOListElement>) => {
+    const sec = section.current;
+    const track = e.currentTarget;
+    const card = (e.target as HTMLElement).closest("li");
+    if (!sec || !card) return;
+    const max = track.scrollWidth - window.innerWidth + 96;
+    if (max <= 0) return;
+    const progress = Math.min(1, Math.max(0, (card.offsetLeft - 48) / max));
+    const top = sec.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top + progress * (sec.offsetHeight - window.innerHeight), behavior: "instant" });
+  };
+
+  return (
+    <section id="work" className="reel" ref={section} aria-labelledby="work-title">
+      <div className="reel-stage">
+        <div className="reel-head">
+          <h2 id="work-title" className="display" style={{ fontSize: "clamp(3.5rem, 8vw, 8rem)" }}>
+            Selected work
+          </h2>
+          <p className="muted">Seven case studies, ordered by how much engineering they hold. Keep scrolling, the reel moves sideways.</p>
+        </div>
+        <ol className="reel-track" onFocus={onFocus}>
           {projects.map((p, i) => (
-            <li key={p.slug} className={i === 0 ? "work-row is-feature" : "work-row"}>
-              <div className="work-text">
-                <h3>
-                  <Link to={`/work/${p.slug}`} className="work-link">
-                    {p.title}
-                  </Link>
-                </h3>
-                <p className="work-summary">{p.summary}</p>
-                <dl className="facts">
-                  <div>
-                    <dt>Context</dt>
-                    <dd>{p.context}</dd>
-                  </div>
-                  <div>
-                    <dt>Status</dt>
-                    <dd>
-                      <StatusMark status={p.status} />
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Built with</dt>
-                    <dd>{p.stack.slice(0, 5).join(", ")}</dd>
-                  </div>
-                </dl>
-              </div>
-              <div className="work-visual" aria-hidden={p.image ? undefined : true}>
-                {p.image ? (
-                  <Picture img={p.image} sizes="(min-width: 960px) 60vw, 100vw" />
-                ) : (
-                  <ol className="schematic">
-                    {p.study?.architecture.stages.map((s) => (
-                      <li key={s.title}>{s.title}</li>
-                    ))}
-                  </ol>
-                )}
-              </div>
+            <li key={p.slug} className={p.image ? "card is-wide" : "card"}>
+              <Link to={`/work/${p.slug}`}>
+                <CardVisual project={p} />
+                <p className="card-meta">
+                  {String(i + 1).padStart(2, "0")}, {p.category}, {p.status.toLowerCase()}
+                </p>
+                <h3 className="title">{p.title}</h3>
+              </Link>
             </li>
           ))}
-        </ul>
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function Numbers() {
+  const items = [
+    { n: 160, label: "tests in Digi Abhinaya", key: true },
+    { n: 18, label: "Paris shots composited" },
+    { n: 22, label: "keypoints per performer, 50 fps" },
+  ];
+  return (
+    <section className="numbers" aria-label="In numbers">
+      <div className="wrap">
+        {items.map((it) => (
+          <div key={it.label}>
+            <p className="num count" style={{ "--n": it.n, color: it.key ? "var(--color-key)" : undefined } as CSSProperties} aria-hidden="true" />
+            <p className="sr-only">{it.n}</p>
+            <p className="muted" style={{ marginTop: "0.75rem" }}>{it.label}</p>
+          </div>
+        ))}
+        <div>
+          <p className="num">2.92×</p>
+          <p className="muted" style={{ marginTop: "0.75rem" }}>faster quantum pipeline in QSIGN</p>
+        </div>
       </div>
     </section>
   );
@@ -117,96 +187,89 @@ function SelectedWork() {
 
 function MoreWork() {
   return (
-    <section className="section section-tight" aria-labelledby="more-title">
-      <div className="wrap">
-        <header className="section-head">
-          <h2 id="more-title">More projects and experiments</h2>
-          <p>Research, studio tools, hackathon builds and smaller products. Status says exactly how far each one got.</p>
-        </header>
-        <div className="table-wrap">
-          <table className="index-table">
-            <thead>
-              <tr>
-                <th scope="col">Project</th>
-                <th scope="col">What it does</th>
-                <th scope="col">Where</th>
-                <th scope="col">Year</th>
-                <th scope="col">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {moreWork.map((m) => (
-                <tr key={m.title}>
-                  <th scope="row">
-                    {m.href ? <External href={m.href}>{m.title}</External> : m.title}
-                    {m.repo && (
-                      <span className="index-code">
-                        <External href={m.repo}>Code</External>
-                      </span>
-                    )}
-                  </th>
-                  <td>
-                    {m.what}
-                    <span className="index-stack">{m.stack}</span>
-                  </td>
-                  <td>{m.context}</td>
-                  <td>{m.year}</td>
-                  <td>
-                    <StatusMark status={m.status} />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+    <section className="section wrap" aria-labelledby="more-title">
+      <header className="section-head">
+        <h2 id="more-title" className="display display-xl rise">
+          More projects
+          <br />
+          and experiments
+        </h2>
+        <p className="muted">Research, studio tools, hackathon builds and smaller products. Status says exactly how far each one got.</p>
+      </header>
+      <ul className="rows">
+        {moreWork.map((m) => (
+          <li key={m.title} className="row">
+            <h3 className="title">{m.title}</h3>
+            <p className="what">
+              {m.what}
+              <span className="stack muted">{m.stack}</span>
+            </p>
+            <div className="meta muted">
+              <span>
+                {m.context}, {m.year}
+              </span>
+              <StatusMark status={m.status} />
+              {(m.href || m.repo) && (
+                <span className="links">
+                  {m.href && <External href={m.href}>Live</External>}
+                  {m.repo && <External href={m.repo}>Code</External>}
+                </span>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
 
 function Film() {
   const [lead, ...rest] = filmWork;
-  const withImage = rest.filter((f) => f.image);
-  const textOnly = rest.filter((f) => !f.image);
+  const pick = rest.find((f) => f.image);
+  const others = rest.filter((f) => f !== pick);
   return (
-    <section id="film" className="section stage" aria-labelledby="film-title">
-      <div className="wrap">
-        <header className="section-head">
-          <h2 id="film-title">Film and creative technology</h2>
-          <p>
-            The other half of my work happens on set and in the edit. It is where engineering gets judged by people who look, not
-            read: directors, cinematographers and an audience.
-          </p>
-        </header>
-
-        <article className="film-lead">
-          {lead.image && <Picture img={{ ...lead.image }} sizes="(min-width: 960px) 66vw, 100vw" />}
-          <div className="film-lead-text">
-            <h3>{lead.title}</h3>
-            <p className="film-meta">{lead.meta}</p>
-            <p>{lead.body}</p>
-          </div>
-        </article>
-
-        <div className="film-grid">
-          {withImage.map((f) => (
-            <article key={f.title} className="film-item film-item-image">
-              {f.image && <Picture img={f.image} sizes="(min-width: 960px) 40vw, 100vw" />}
-              <h3>{f.title}</h3>
-              <p className="film-meta">{f.meta}</p>
-              <p>{f.body}</p>
-            </article>
-          ))}
-          <div className="film-text-list">
-            {textOnly.map((f) => (
-              <article key={f.title} className="film-item">
-                <h3>{f.href ? <External href={f.href}>{f.title}</External> : f.title}</h3>
-                <p className="film-meta">{f.meta}</p>
-                <p>{f.body}</p>
-              </article>
-            ))}
-          </div>
+    <section id="film" className="section wrap grid-12" aria-labelledby="film-title" style={{ alignItems: "end" }}>
+      <h2 id="film-title" className="display display-xl rise" style={{ gridColumn: "1 / -1" }}>
+        Film and creative
+        <br />
+        technology
+      </h2>
+      {lead.image && (
+        <div className="frame" style={{ gridColumn: "1 / span 7", height: "min(35rem, 70svh)" }}>
+          <img className="parallax" src={`${lead.image.src}.jpg`} alt={lead.image.alt} loading="lazy" />
         </div>
+      )}
+      <div style={{ gridColumn: "8 / span 5" }}>
+        <h3 className="display" style={{ fontSize: "clamp(4rem, 8vw, 7.5rem)", marginBottom: "0.75rem" }}>
+          {lead.title}
+        </h3>
+        <p className="film-meta">{lead.meta}</p>
+        <p>{lead.body}</p>
+      </div>
+      {pick?.image && (
+        <>
+          <div style={{ gridColumn: "1 / span 5" }}>
+            <h3 className="title" style={{ fontSize: "2.75rem", marginBottom: "0.5rem" }}>
+              {pick.title}
+            </h3>
+            <p className="film-meta">{pick.meta}</p>
+            <p>{pick.body}</p>
+          </div>
+          <div className="frame" style={{ gridColumn: "6 / span 7", height: "min(29rem, 60svh)" }}>
+            <img className="parallax" src={`${pick.image.src}.jpg`} alt={pick.image.alt} loading="lazy" />
+          </div>
+        </>
+      )}
+      <div className="two" style={{ gridColumn: "1 / -1", marginTop: "2.5rem" }}>
+        {others.map((f) => (
+          <article key={f.title} className="ruled rise">
+            <h3 className="title" style={{ fontSize: "1.9rem", marginBottom: "0.4rem" }}>
+              {f.href ? <External href={f.href}>{f.title}</External> : f.title}
+            </h3>
+            <p className="film-meta">{f.meta}</p>
+            <p style={{ margin: 0 }}>{f.body}</p>
+          </article>
+        ))}
       </div>
     </section>
   );
@@ -214,49 +277,57 @@ function Film() {
 
 function Experience() {
   return (
-    <section id="experience" className="section" aria-labelledby="exp-title">
-      <div className="wrap">
-        <header className="section-head">
-          <h2 id="exp-title">Experience and leadership</h2>
-        </header>
-        <ol className="timeline">
-          {experience.map((r) => (
-            <li key={r.org + r.title} className="role">
-              <p className="role-when">{r.when}</p>
-              <div className="role-head">
-                <h3>
-                  {r.title}, {r.href ? <External href={r.href}>{r.org}</External> : r.org}
-                </h3>
-                {r.where && <p className="role-where">{r.where}</p>}
-                {r.about && <p className="role-about">{r.about}</p>}
-              </div>
-              <ul className="role-points">
-                {r.points.map((pt) => (
-                  <li key={pt}>{pt}</li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
-
-        <div className="split">
-          <div>
-            <h3 className="sub-title">Education</h3>
-            <p className="edu-degree">{education.degree}</p>
-            <p>{education.school}</p>
-            <p className="muted">{education.when}</p>
-          </div>
-          <div>
-            <h3 className="sub-title">Recognition</h3>
-            <ul className="plain-list">
-              {recognition.map((r) => (
-                <li key={r.what}>
-                  <strong>{r.what}</strong>
-                  <span>{r.detail}</span>
-                </li>
+    <section id="experience" className="section wrap" aria-labelledby="exp-title">
+      <h2 id="exp-title" className="display display-xl rise section-head">
+        Experience
+        <br />
+        and leadership
+      </h2>
+      <ol className="rows">
+        {experience.map((r) => (
+          <li key={r.org + r.title} className="row role">
+            <p className="when muted">{r.when}</p>
+            <div className="head">
+              <h3 className="title">{r.href ? <External href={r.href}>{r.org}</External> : r.org}</h3>
+              <p style={{ fontWeight: 600 }}>
+                {r.title}
+                {r.where ? `, ${r.where}` : ""}
+              </p>
+              {r.about && (
+                <p className="muted" style={{ fontSize: "0.9rem", marginTop: "0.6rem" }}>
+                  {r.about}
+                </p>
+              )}
+            </div>
+            <ul>
+              {r.points.map((pt) => (
+                <li key={pt}>{pt}</li>
               ))}
             </ul>
-          </div>
+          </li>
+        ))}
+      </ol>
+      <div className="two" style={{ marginTop: "6rem" }}>
+        <div className="rise">
+          <h3 className="title" style={{ fontSize: "2.5rem", marginBottom: "1.25rem" }}>
+            Education
+          </h3>
+          <p style={{ fontSize: "1.3rem", fontWeight: 600, marginBottom: "0.5rem" }}>{education.degree}</p>
+          <p style={{ margin: 0 }}>{education.school}</p>
+          <p className="muted" style={{ marginTop: "0.5rem" }}>{education.when}</p>
+        </div>
+        <div className="rise">
+          <h3 className="title" style={{ fontSize: "2.5rem", marginBottom: "0.5rem" }}>
+            Recognition
+          </h3>
+          <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+            {recognition.map((r) => (
+              <li key={r.what} style={{ padding: "1rem 0", borderBottom: "1px solid var(--color-line)" }}>
+                <strong style={{ display: "block", fontSize: "1.2rem" }}>{r.what}</strong>
+                <span className="muted">{r.detail}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
@@ -265,19 +336,27 @@ function Experience() {
 
 function Expertise() {
   return (
-    <section id="expertise" className="section section-alt" aria-labelledby="skills-title">
-      <div className="wrap">
+    <section className="on-paper" aria-labelledby="skills-title">
+      <div className="section wrap">
         <header className="section-head">
-          <h2 id="skills-title">Technical expertise</h2>
-          <p>Grouped by the problems I use them for. Everything listed here appears in a project above.</p>
+          <h2 id="skills-title" className="display display-xl rise">
+            Technical
+            <br />
+            expertise
+          </h2>
+          <p className="muted">Grouped by the problems I use them for. Everything listed appears in a project on this site.</p>
         </header>
-        <div className="expertise">
+        <div className="two" style={{ gap: "4rem" }}>
           {expertise.map((a) => (
-            <section key={a.name} className="expertise-area" aria-label={a.name}>
-              <h3>{a.name}</h3>
+            <article key={a.name} className="ruled rise">
+              <h3 className="title" style={{ fontSize: "2.2rem", marginBottom: "0.9rem" }}>
+                {a.name}
+              </h3>
               <p>{a.text}</p>
-              <p className="tools">{a.tools.join(", ")}</p>
-            </section>
+              <p className="muted" style={{ fontSize: "0.92rem", margin: 0 }}>
+                {a.tools.join(", ")}
+              </p>
+            </article>
           ))}
         </div>
       </div>
@@ -287,37 +366,38 @@ function Expertise() {
 
 function About() {
   return (
-    <section id="about" className="section" aria-labelledby="about-title">
-      <div className="wrap about">
-        <div className="about-portrait">
-          <Picture img={{ src: "/media/portrait", alt: "Portrait of Lorith Karthikeyan outdoors, wearing sunglasses", w: 640, h: 640 }} sizes="320px" />
-        </div>
-        <div className="about-text">
-          <h2 id="about-title">About</h2>
-          <p className="lede">
-            I'm a computer science student specialising in AI and machine learning at SRM Institute of Science and Technology,
-            Chennai, graduating in 2028. Most of what I know, I learned by building for people who needed it to work.
-          </p>
-          <p>
-            That has meant a virtual production studio that needs keys to hold and motion to land, my mother's Bharatanatyam school
-            that needs fees and attendance to add up, hackathon judges with ten minutes to spare, and my own desk, where Jarvis
-            runs every day.
-          </p>
-          <p>
-            At Stage Unreal I work where AI meets the film set: compositing, motion capture, previz and the tools around them.
-            Outside it, I co-founded Blurokin, a B2B software company, and I build products end to end.
-          </p>
-          <h3 className="sub-title">How I work</h3>
-          <ul className="principles">
-            <li>I build with AI coding agents, and I read and test everything they write before it ships.</li>
-            <li>Anything with consequences, like sending a message or taking money, waits for a person to confirm it.</li>
-            <li>I would rather state a limitation than publish a number I have not measured.</li>
-          </ul>
-          <p>
-            I'm looking for internships in AI/ML engineering, applied AI, computer vision and generative AI, including full-time
-            six-month in-office roles.
-          </p>
-        </div>
+    <section id="about" className="section wrap grid-12" aria-labelledby="about-title">
+      <div className="portrait-panel" style={{ gridColumn: "1 / span 5" }}>
+        <img className="parallax" src="/media/lorith-cutout.webp" alt="Lorith Karthikeyan" loading="lazy" width={615} height={852} />
+      </div>
+      <div style={{ gridColumn: "7 / span 6" }}>
+        <h2 id="about-title" className="display display-xl rise" style={{ marginBottom: "2rem" }}>
+          About
+        </h2>
+        <p style={{ fontSize: "1.55rem", lineHeight: 1.35 }}>
+          I'm a computer science student specialising in AI and machine learning at SRM Institute of Science and Technology, Chennai,
+          graduating in 2028. Most of what I know, I learned by building for people who needed it to work.
+        </p>
+        <p>
+          That has meant a virtual production studio that needs keys to hold and motion to land, my mother's Bharatanatyam school that
+          needs fees and attendance to add up, hackathon judges with ten minutes to spare, and my own desk, where Jarvis runs every day.
+        </p>
+        <p>
+          At Stage Unreal I work where AI meets the film set: compositing, motion capture, previz and the tools around them. Outside it,
+          I co-founded Blurokin, a B2B software company, and I build products end to end.
+        </p>
+        <h3 className="title" style={{ fontSize: "1.8rem", margin: "2.5rem 0 1rem" }}>
+          How I work
+        </h3>
+        <ul style={{ paddingLeft: "1.2rem", listStyle: "disc", display: "grid", gap: "0.6rem", margin: "0 0 1.5rem" }}>
+          <li>I build with AI coding agents, and I read and test everything they write before it ships.</li>
+          <li>Anything with consequences, like sending a message or taking money, waits for a person to confirm it.</li>
+          <li>I would rather state a limitation than publish a number I have not measured.</li>
+        </ul>
+        <p className="muted" style={{ margin: 0 }}>
+          Looking for internships in AI/ML engineering, applied AI, computer vision and generative AI, including full-time six-month
+          in-office roles.
+        </p>
       </div>
     </section>
   );
@@ -325,14 +405,20 @@ function About() {
 
 function Contact() {
   return (
-    <section id="contact" className="section stage contact" aria-labelledby="contact-title">
-      <div className="wrap">
-        <h2 id="contact-title">Get in touch</h2>
-        <p className="contact-lede">For internships, collaborations or a question about any project here, email is quickest.</p>
-        <a className="contact-email" href={`mailto:${site.email}`}>
+    <section id="contact" className="on-paper" aria-labelledby="contact-title">
+      <div className="section wrap">
+        <h2 id="contact-title" className="display rise" style={{ fontSize: "clamp(4rem, 11vw, 11rem)", marginBottom: "2.5rem" }}>
+          Let's build
+          <br />
+          something.
+        </h2>
+        <p className="muted" style={{ maxWidth: "48ch" }}>
+          For internships, collaborations or a question about any project here, email is quickest.
+        </p>
+        <a className="email cta" href={`mailto:${site.email}`}>
           {site.email}
         </a>
-        <ul className="contact-links">
+        <ul className="link-list">
           {site.links.map((l) => (
             <li key={l.href}>
               <External href={l.href}>{l.label}</External>

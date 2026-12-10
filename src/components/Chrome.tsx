@@ -1,7 +1,8 @@
-import { useState } from "react";
-import { Link } from "../lib/router";
+import { useEffect, useState } from "react";
 import { site } from "../data/site";
+import { Link } from "../lib/router";
 import { External } from "./ui";
+import { Marquee } from "./Marquee";
 
 const nav = [
   { label: "Work", to: "/#work" },
@@ -14,22 +15,28 @@ const nav = [
 export function Header() {
   const [open, setOpen] = useState(false);
 
+  // Close the full-screen menu with Escape, and stop the page scrolling behind it.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.documentElement.style.overflow = "";
+    };
+  }, [open]);
+
   return (
     <header className="site-header">
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <div className="wrap header-row">
+      <div className="header-row">
         <Link to="/" className="wordmark" aria-label="Lorith Karthikeyan, home" onClick={() => setOpen(false)}>
-          <span aria-hidden="true">LK</span>
+          LK
         </Link>
-        <button
-          type="button"
-          className="menu-button"
-          aria-expanded={open}
-          aria-controls="site-nav"
-          onClick={() => setOpen((o) => !o)}
-        >
+        <button type="button" className="menu-button" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen((o) => !o)}>
           {open ? "Close" : "Menu"}
         </button>
         <nav id="site-nav" aria-label="Main" className={open ? "site-nav is-open" : "site-nav"}>
@@ -42,7 +49,7 @@ export function Header() {
               </li>
             ))}
             <li>
-              <a href={site.resume} className="nav-resume" download>
+              <a href={site.resume} download>
                 Résumé
               </a>
             </li>
@@ -55,19 +62,22 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="wrap footer-row">
-        <p>
-          {site.fullName}, {site.location}
-        </p>
-        <ul className="footer-links">
-          {site.links.map((l) => (
-            <li key={l.href}>
-              <External href={l.href}>{l.label}</External>
-            </li>
-          ))}
-        </ul>
-        <p className="footer-note">Built with React, TypeScript and Vite. Hosted on Netlify.</p>
+    <footer>
+      <Marquee text="Lorith Karthikeyan ✳ Chennai ✳" className="tail" reverse />
+      <div className="site-footer">
+        <div className="wrap footer-row">
+          <p>
+            {site.fullName}, {site.location}
+          </p>
+          <ul className="link-list" style={{ margin: 0 }}>
+            {site.links.map((l) => (
+              <li key={l.href}>
+                <External href={l.href}>{l.label}</External>
+              </li>
+            ))}
+          </ul>
+          <p>Built with React, TypeScript and Vite. Hosted on Netlify.</p>
+        </div>
       </div>
     </footer>
   );

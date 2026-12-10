@@ -29,7 +29,7 @@ function readVar(name: string) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
 
-export function MocapFigure() {
+export function MocapFigure({ colors }: { colors?: { ink: string; line: string; key: string } } = {}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const [take, setTake] = useState<Take | null>(null);
@@ -68,9 +68,9 @@ export function MocapFigure() {
 
     const { frames, actors, markers, fps, data } = take;
     const stride = actors * markers * 3;
-    const ink = readVar("--color-ink") || "#1e2022";
-    const line = readVar("--color-line") || "#b3b2ac";
-    const key = readVar("--color-key") || "#00a650";
+    const ink = colors?.ink ?? (readVar("--color-paper") || "#f2f0ea");
+    const line = colors?.line ?? (readVar("--color-line") || "#2a2b2f");
+    const key = colors?.key ?? (readVar("--color-key") || "#00b140");
 
     // Frame where the two performers' hands are closest: the handshake.
     const closest = (f: number) => {
@@ -274,13 +274,13 @@ export function MocapFigure() {
       canvas.removeEventListener("pointercancel", up);
       canvas.removeEventListener("keydown", onKey);
     };
-  }, [take, reduce]);
+  }, [take, reduce, colors]);
 
   return (
     <figure className="mocap">
       <div ref={wrapRef} className="mocap-stage">
         {failed ? (
-          <img src="/media/mocap-b02-unreal.webp" alt="Two Unreal Engine mannequins shaking hands, driven by captured motion" className="mocap-fallback" />
+          <img src="/media/mocap-b02-unreal.jpg" alt="Two Unreal Engine mannequins shaking hands, driven by captured motion" className="mocap-fallback" />
         ) : (
           <canvas
             ref={canvasRef}
@@ -292,8 +292,8 @@ export function MocapFigure() {
       </div>
       <figcaption className="mocap-caption">
         <p>
-          Real capture data, take B_02: two performers recorded by four ordinary cameras with no suits or markers, solved to 3D with
-          Pose2Sim. Their hands turn green when they touch. Drag to turn the view.
+          The real take, live: B_02, triangulated keypoints for both performers, drawn in your browser. Their hands turn green when
+          they touch. Drag or use the arrow keys to turn the view.
         </p>
         {!failed && (
           <button type="button" className="text-button" onClick={() => setPlaying((p) => !p)} aria-pressed={!playing}>
