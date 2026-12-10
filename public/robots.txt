@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lorith-portfolio.netlify.app/sitemap.xml
