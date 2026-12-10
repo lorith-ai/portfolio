@@ -3,6 +3,7 @@ import { Marquee } from "../components/Marquee";
 import { External, StatusMark } from "../components/ui";
 import { CardVisual } from "../components/WorkVisual";
 import { moreWork, projects } from "../data/projects";
+import { Showreel } from "../components/StudioMedia";
 import { education, experience, expertise, filmWork, recognition, site } from "../data/site";
 import { useMeta } from "../lib/meta";
 import { Link } from "../lib/router";
@@ -234,6 +235,7 @@ function Film() {
         <br />
         technology
       </h2>
+      <Showreel />
       {lead.image && (
         <div className="frame" style={{ gridColumn: "1 / span 7", height: "min(35rem, 70svh)" }}>
           <img className="parallax" src={`${lead.image.src}.jpg`} alt={lead.image.alt} loading="lazy" />
@@ -314,7 +316,7 @@ function Experience() {
           </h3>
           <p style={{ fontSize: "1.3rem", fontWeight: 600, marginBottom: "0.5rem" }}>{education.degree}</p>
           <p style={{ margin: 0 }}>{education.school}</p>
-          <p className="muted" style={{ marginTop: "0.5rem" }}>{education.when}</p>
+          <p className="muted" style={{ marginTop: "0.5rem" }}>{education.when}. {education.grade}</p>
         </div>
         <div className="rise">
           <h3 className="title" style={{ fontSize: "2.5rem", marginBottom: "0.5rem" }}>

@@ -367,7 +367,7 @@ export const projects: Project[] = [
       "Document notarisation that combines a Bell test on a quantum circuit with post-quantum signatures. A certificate is accepted only if five independent checks pass.",
     category: "Security and quantum computing",
     context: "QuantAthon, RIT 2026",
-    role: "Developer on the hackathon team",
+    role: "Team lead and developer",
     status: "Hackathon build",
     year: "2026",
     stack: ["Python", "FastAPI", "Qiskit Aer", "IBM Quantum Runtime", "ML-DSA-65", "React", "Vite", "ReportLab", "Ollama (IBM Granite)"],
@@ -382,7 +382,7 @@ export const projects: Project[] = [
         "It was a chance to work on a problem where the security argument has to be precise, and to measure the trade-offs rather than claim them.",
       ],
       role: [
-        "Built during the hackathon as part of a team. The work covered the FastAPI backend, the quantum circuit, the signature layer and a reproducible benchmark suite.",
+        "Built during the hackathon as team lead and developer. My work covered the FastAPI backend, the quantum circuit, the signature layer and a reproducible benchmark suite.",
       ],
       architecture: {
         intro: "A certificate is accepted only if all five layers pass. Each one defends against a different attack.",
@@ -424,7 +424,7 @@ export const projects: Project[] = [
       "Consent-first face verification for AI-generated media. If uploaded content contains a registered person's face, it cannot be released until that person approves.",
     category: "Computer vision and privacy",
     context: "THREX 2026 hackathon",
-    role: "Developer on the hackathon team",
+    role: "Team lead and developer",
     status: "Hackathon build",
     year: "2026",
     stack: ["Python", "FastAPI", "InsightFace", "RetinaFace", "pgvector", "Next.js", "React"],
@@ -439,7 +439,7 @@ export const projects: Project[] = [
         "Privacy is a design constraint, not a feature. The system was built so that it never needs to keep anyone's photo.",
       ],
       role: [
-        "Built during the hackathon as part of a team: the face-matching service, the consent workflow and the two dashboards.",
+        "Built during the hackathon as team lead and developer: the face-matching service, the consent workflow and the two dashboards.",
       ],
       architecture: {
         intro: "Matching happens on embeddings, and a person decides every outcome.",

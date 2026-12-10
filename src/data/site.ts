@@ -30,7 +30,7 @@ export const experience: Role[] = [
   {
     org: "Stage Unreal",
     title: "Lead AI Developer",
-    when: "Current",
+    when: "May 2023 – present",
     where: "Chennai and Hyderabad",
     href: "https://stage-unreal-website.vercel.app",
     about:
@@ -107,6 +107,7 @@ export const education = {
   degree: "B.Tech, Computer Science and Engineering (Artificial Intelligence and Machine Learning)",
   school: "SRM Institute of Science and Technology, Ramapuram, Chennai",
   when: "2024 – 2028 (expected)",
+  grade: "CGPA 9.00",
 };
 
 export const recognition: { what: string; detail: string }[] = [

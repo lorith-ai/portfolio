@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { MocapFigure } from "../components/MocapFigure";
+import { PlateComp } from "../components/StudioMedia";
 import { External, StatusMark } from "../components/ui";
 import { CaseBackdrop } from "../components/WorkVisual";
 import { projects } from "../data/projects";
@@ -129,6 +130,15 @@ function Study({ project: p, next }: { project: Project; next: Project }) {
             The take, live
           </h2>
           <MocapFigure />
+        </section>
+      )}
+
+      {p.slug === "virtual-production-compositing" && (
+        <section className="section wrap" aria-labelledby="cs-pc" style={{ paddingTop: 0 }}>
+          <h2 id="cs-pc" className="display display-md rise" style={{ marginBottom: "2rem" }}>
+            Plate and comp
+          </h2>
+          <PlateComp />
         </section>
       )}
 
