@@ -118,7 +118,7 @@ main:focus { outline: none; }
 .status-dot.is-live { background: var(--color-key); border-color: var(--color-key); }
 
 /* ---------- Hero: a green screen that keys out ---------- */
-.hero { position: relative; height: 2600px; }
+.hero { position: relative; height: 175svh; min-height: 1000px; }
 .hero-stage { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; --mx: 0; --my: 0; }
 .hero-comp, .hero-green { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-green { background: var(--color-key); }
@@ -171,7 +171,7 @@ main:focus { outline: none; }
 .statement p { margin: 0; font-stretch: 112%; font-weight: 700; font-size: clamp(2.3rem, 5.4vw, 5.25rem); line-height: 1.04; letter-spacing: -0.03em; }
 
 /* ---------- Work reel ---------- */
-.reel { position: relative; height: 3800px; }
+.reel { position: relative; height: 290svh; min-height: 1900px; }
 .reel-stage { position: sticky; top: 0; height: 100svh; min-height: 640px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 2.25rem; }
 .reel-head { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 3rem; flex-wrap: wrap; gap: 1rem; }
 .reel-head p { margin: 0; max-width: 34ch; }
@@ -396,3 +396,73 @@ main:focus { outline: none; }
 .pc-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
 .pc-box:has(.pc-range:focus-visible) { outline: 3px solid var(--color-key); outline-offset: 4px; }
 .pc figcaption { margin-top: .9rem; }
+
+/* ---------- Bento (more projects) ---------- */
+.bento-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.75rem; }
+.chip {
+  font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; color: var(--color-paper);
+  background: transparent; border: 1.5px solid var(--color-line); border-radius: 999px; padding: 0.55rem 1.05rem;
+  display: inline-flex; align-items: center; gap: 0.5rem; transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+}
+.chip:hover { border-color: var(--color-paper); }
+.chip[aria-pressed="true"] { background: var(--color-paper); border-color: var(--color-paper); color: var(--color-ink); }
+.chip:focus-visible { outline: 3px solid var(--color-key); outline-offset: 3px; }
+.chip-n { font-size: 0.8rem; opacity: 0.7; font-variant-numeric: tabular-nums; }
+
+.bento { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: row dense; }
+.bento-tile {
+  --gx: 50%; --gy: 50%;
+  position: relative; display: flex; flex-direction: column; gap: 0.7rem; min-height: 15rem;
+  padding: 1.5rem; border-radius: 1.25rem; background: var(--color-card); border: 1px solid var(--color-line);
+  overflow: hidden; isolation: isolate; transition: translate 0.5s var(--ease), border-color 0.4s;
+}
+.bento-tile::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 0.4s;
+  background: radial-gradient(22rem circle at var(--gx) var(--gy), rgba(0, 177, 64, 0.22), transparent 65%);
+}
+.bento-tile:hover { translate: 0 -4px; border-color: rgba(0, 177, 64, 0.6); }
+.bento-tile:hover::before, .bento-tile:focus-within::before { opacity: 1; }
+.bento-tile.is-wide { grid-column: span 2; }
+.bento-tile.is-live { background: var(--color-key); color: var(--color-ink); border-color: var(--color-key); }
+.bento-tile.is-live::before { background: radial-gradient(22rem circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.28), transparent 65%); }
+.bento-tile.is-live .status-dot.is-live { background: var(--color-ink); border-color: var(--color-ink); }
+.bento-tile.is-live a { color: var(--color-ink); }
+.bento-ctx { margin: 0; font-size: 0.85rem; color: var(--color-mute); }
+.is-live .bento-ctx, .is-live .bento-stack { color: rgba(14, 15, 17, 0.78); }
+.bento-title { font-size: 1.35rem; }
+.is-wide .bento-title { font-size: clamp(1.7rem, 2.4vw, 2.35rem); }
+.bento-what { margin: 0; font-size: 1rem; line-height: 1.45; }
+.bento-foot { display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.85rem; }
+.bento-stack { color: var(--color-mute); }
+.bento-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; font-size: 0.85rem; margin-top: auto; }
+.bento-stack { margin: 0; font-size: 0.85rem; }
+.bento-more { margin-left: auto; font: inherit; font-weight: 600; cursor: pointer; color: inherit; background: var(--color-card);
+  border: 1.5px solid currentColor; border-radius: 999px; padding: 0.3rem 0.8rem; transition: opacity 0.3s, background-color 0.3s, color 0.3s; }
+.bento-more:hover { opacity: 1; background: var(--color-paper); color: var(--color-ink); border-color: var(--color-paper); }
+.is-live .bento-more { background: var(--color-key); }
+.is-live .bento-more:hover { background: var(--color-ink); color: var(--color-key); border-color: var(--color-ink); }
+.bento-more:focus-visible { outline: 3px solid var(--color-key); outline-offset: 3px; }
+.is-live .bento-more:focus-visible { outline-color: var(--color-ink); }
+.bento-meta a { font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+::view-transition-group(*) { animation-duration: 0.5s; animation-timing-function: cubic-bezier(0.2, 0.7, 0.1, 1); }
+
+@media (max-width: 1100px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .bento { grid-template-columns: 1fr; }
+  .bento-tile.is-wide { grid-column: auto; }
+  .bento-tile { min-height: 0; }
+}
+.bento-glyph { position: absolute; right: -0.04em; bottom: -0.18em; z-index: -1; pointer-events: none; line-height: 0.8;
+  font-stretch: 125%; font-weight: 900; font-size: clamp(6rem, 11vw, 10rem); letter-spacing: -0.04em;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(242, 240, 234, 0.16); transition: translate 0.7s var(--ease), -webkit-text-stroke-color 0.4s; }
+.bento-glyph::after { content: attr(data-text); }
+.is-live .bento-glyph { -webkit-text-stroke-color: rgba(14, 15, 17, 0.22); }
+.bento-tile:hover .bento-glyph { translate: -0.6rem -0.3rem; -webkit-text-stroke-color: rgba(0, 177, 64, 0.55); }
+.is-live:hover .bento-glyph { -webkit-text-stroke-color: rgba(14, 15, 17, 0.45); }
+.is-wide .bento-what { max-width: 40ch; }
+.bento-all { display: flex; justify-content: center; margin-top: 2rem; }
+.bento-all .pill { font: inherit; font-weight: 600; color: var(--color-paper); background: transparent; border-radius: 999px; cursor: pointer; transition: background-color 0.3s, color 0.3s; }
+.bento-all .pill:hover { background: var(--color-paper); color: var(--color-ink); }
+.bento-all .pill:focus-visible { outline: 3px solid var(--color-key); outline-offset: 3px; }
+@media (max-width: 640px) { .bento-glyph { font-size: 5rem; } }

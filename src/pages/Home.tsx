@@ -1,4 +1,6 @@
-import { useRef, type CSSProperties, type FocusEvent, type PointerEvent } from "react";
+import { useRef, useState, type CSSProperties, type FocusEvent, type PointerEvent } from "react";
+import { flushSync } from "react-dom";
+import type { IndexEntry } from "../data/types";
 import { Marquee } from "../components/Marquee";
 import { External, StatusMark } from "../components/ui";
 import { CardVisual } from "../components/WorkVisual";
@@ -186,7 +188,47 @@ function Numbers() {
   );
 }
 
+type Group = "All" | "Studio" | "Hackathons" | "Products and research";
+const groups: Group[] = ["All", "Studio", "Hackathons", "Products and research"];
+const FIRST = [
+  "AGORA",
+  "Offline RAG for Unreal Engine docs",
+  "LLaVA fine-tuning setup",
+  "Character LoRAs and storyboard workflow",
+  "AI Fairness Proxy (Nidhi AI)",
+  "MirrorQA",
+  "Nexus Tools",
+  "Sonara",
+];
+const groupOf = (m: IndexEntry): Group =>
+  m.status === "Hackathon build" ? "Hackathons" : m.context.startsWith("Stage Unreal") ? "Studio" : "Products and research";
+
 function MoreWork() {
+  const [group, setGroup] = useState<Group>("All");
+  const [all, setAll] = useState(false);
+  const ordered = [...FIRST.map((t) => moreWork.find((m) => m.title === t)!), ...moreWork.filter((m) => !FIRST.includes(m.title))];
+  const pool = group === "All" ? ordered : moreWork.filter((m) => groupOf(m) === group);
+  const shown = group === "All" && !all ? pool.slice(0, FIRST.length) : pool;
+
+  const transition = (fn: () => void) => {
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (doc.startViewTransition && !reduce) doc.startViewTransition(() => flushSync(fn));
+    else fn();
+  };
+
+  const pick = (g: Group) => {
+    if (g !== group) transition(() => setGroup(g));
+  };
+
+  const glow = (e: PointerEvent<HTMLUListElement>) => {
+    const tile = (e.target as HTMLElement).closest<HTMLElement>(".bento-tile");
+    if (!tile) return;
+    const r = tile.getBoundingClientRect();
+    tile.style.setProperty("--gx", `${e.clientX - r.left}px`);
+    tile.style.setProperty("--gy", `${e.clientY - r.top}px`);
+  };
+
   return (
     <section className="section wrap" aria-labelledby="more-title">
       <header className="section-head">
@@ -197,32 +239,69 @@ function MoreWork() {
         </h2>
         <p className="muted">Research, studio tools, hackathon builds and smaller products. Status says exactly how far each one got.</p>
       </header>
-      <ul className="rows">
-        {moreWork.map((m) => (
-          <li key={m.title} className="row">
-            <h3 className="title">{m.title}</h3>
-            <p className="what">
-              {m.what}
-              <span className="stack muted">{m.stack}</span>
-            </p>
-            <div className="meta muted">
-              <span>
-                {m.context}, {m.year}
-              </span>
-              <StatusMark status={m.status} />
-              {(m.href || m.repo) && (
-                <span className="links">
-                  {m.href && <External href={m.href}>Live</External>}
-                  {m.repo && <External href={m.repo}>Code</External>}
-                </span>
-              )}
-            </div>
-          </li>
+      <div className="bento-filter" role="group" aria-label="Filter projects">
+        {groups.map((g) => {
+          const n = g === "All" ? moreWork.length : moreWork.filter((m) => groupOf(m) === g).length;
+          return (
+            <button key={g} type="button" className="chip" aria-pressed={group === g} onClick={() => pick(g)}>
+              {g} <span className="chip-n">{n}</span>
+            </button>
+          );
+        })}
+      </div>
+      <ul className="bento" onPointerMove={glow}>
+        {shown.map((m) => (
+          <BentoTile key={m.title} m={m} />
         ))}
       </ul>
+      {group === "All" && (
+        <div className="bento-all">
+          <button type="button" className="pill" aria-expanded={all} onClick={() => transition(() => setAll((v) => !v))}>
+            {all ? "Show fewer" : `Show all ${moreWork.length} projects`}
+          </button>
+        </div>
+      )}
     </section>
   );
 }
+
+function BentoTile({ m }: { m: IndexEntry }) {
+  const [open, setOpen] = useState(false);
+  const id = `bt-${slugify(m.title)}`;
+  const toggle = () => {
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (doc.startViewTransition && !reduce) doc.startViewTransition(() => flushSync(() => setOpen((o) => !o)));
+    else setOpen((o) => !o);
+  };
+  const cls = ["bento-tile", m.featured || m.href ? "is-wide" : "", m.href ? "is-live" : "", open ? "is-open" : ""].join(" ");
+  return (
+    <li className={cls} style={{ viewTransitionName: `t-${slugify(m.title)}` }}>
+      {m.glyph && (
+        <span className="bento-glyph" data-text={m.glyph} aria-hidden="true" />
+      )}
+      <p className="bento-ctx">
+        {m.context}, {m.year}
+      </p>
+      <h3 className="title bento-title">{m.title}</h3>
+      <p className="bento-what" id={id} aria-live="polite">
+        {open ? m.what : m.short}
+      </p>
+      {open && <p className="bento-stack">{m.stack}</p>}
+      <div className="bento-meta">
+        <StatusMark status={m.status} />
+        {m.href && <External href={m.href}>Visit site</External>}
+        {m.repo && <External href={m.repo}>Code</External>}
+        <button type="button" className="bento-more" aria-expanded={open} aria-controls={id} onClick={toggle}>
+          {open ? "Less" : "Details"}
+          <span className="sr-only"> about {m.title}</span>
+        </button>
+      </div>
+    </li>
+  );
+}
+
+const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function Film() {
   const [lead, ...rest] = filmWork;

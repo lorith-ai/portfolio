@@ -480,6 +480,9 @@ export const projects: Project[] = [
 export const moreWork: IndexEntry[] = [
   {
     title: "AGORA",
+    glyph: "O(L²)",
+    short: "Multi-agent economic simulation on local LLMs, with a bargaining oracle checked against brute force first.",
+    featured: true,
     what: "Multi-agent economic simulation as a research kernel. A Coase-bargaining oracle, an O(L²) dynamic program, is validated against brute force before any LLM agents run. Agents run on local models through Ollama.",
     context: "Research",
     stack: "Python, Ollama, Qwen3 8B",
@@ -488,6 +491,7 @@ export const moreWork: IndexEntry[] = [
   },
   {
     title: "Offline RAG for Unreal Engine docs",
+    short: "Air-gapped assistant over Unreal Engine docs for NDA projects, on local Llama and Qwen.",
     what: "Air-gapped assistant over Unreal Engine documentation for NDA projects, using local Llama and Qwen models with a FAISS index and a Gradio interface.",
     context: "Stage Unreal",
     stack: "Python, FAISS, Llama, Qwen, Gradio",
@@ -496,6 +500,7 @@ export const moreWork: IndexEntry[] = [
   },
   {
     title: "LLaVA fine-tuning setup",
+    short: "Made LLaVA fine-tuning stable on a single 48 GB A6000 and documented the setup.",
     what: "Got multimodal fine-tuning of LLaVA stable on a single 48 GB NVIDIA A6000 by resolving device-map and memory-fragmentation failures, and documented the configuration for the team.",
     context: "Stage Unreal",
     stack: "PyTorch, LLaVA, CUDA",
@@ -504,6 +509,7 @@ export const moreWork: IndexEntry[] = [
   },
   {
     title: "Character LoRAs and storyboard workflow",
+    short: "Per-character LoRAs that keep faces and wardrobe steady across storyboard shots.",
     what: "Per-character LoRAs that keep faces, wardrobe and proportions stable across shots, packaged as reusable ComfyUI workflows for screenplay-to-storyboard previz.",
     context: "Stage Unreal",
     stack: "ComfyUI, Flux, Stable Diffusion, LoRA",
@@ -512,6 +518,7 @@ export const moreWork: IndexEntry[] = [
   },
   {
     title: "MirrorQA",
+    short: "Synthetic personas walk through a website and score its friction from 0 to 100.",
     what: "B2B platform that sends synthetic personas through a website and scores friction from 0 to 100. Architecture fully specified across ten documents (PRD, HLD, ADRs, API contract); the first build slice is under way.",
     context: "Startup project",
     stack: "Python, LLM agents, browser automation",
@@ -520,6 +527,7 @@ export const moreWork: IndexEntry[] = [
   },
   {
     title: "FitFind AI and MALLAT-Minds",
+    short: "Explainable internship matching for students: the top five picks, each with reasons. Scaffolded with Lovable.",
     what: "Internship recommendations for students with explainable matching. Scores weight degree, skills, location and sector, and show the top five with reasons. Includes certificate submission and an admin view. Scaffolded with Lovable. MALLAT-Minds is the related team version.",
     context: "Personal and team",
     stack: "React, TypeScript, Vite",
@@ -529,6 +537,8 @@ export const moreWork: IndexEntry[] = [
   },
   {
     title: "Nexus Tools",
+    glyph: "{ }",
+    short: "Manager for developer-tool stacks. Gemini sorts the tools through a server-side proxy, so keys stay off the browser.",
     what: "Manager for curated developer-tool stacks. Gemini auto-categorises tools through a server-side proxy, so keys never reach the browser. Firestore rules, per-user rate limiting and secret scanning in CI.",
     context: "Personal",
     stack: "React, Firebase, Gemini",
@@ -539,6 +549,9 @@ export const moreWork: IndexEntry[] = [
   },
   {
     title: "Sonara",
+    glyph: "dB",
+    short: "Live threat map for wildlife reserves that hears gunshots, chainsaws and distress calls.",
+    featured: true,
     what: "Live threat map for wildlife reserves. Simulated acoustic sensors stream audio, a classifier tags gunshots, chainsaws and distress calls, and alerts reach a dashboard over WebSocket. Runs fully locally.",
     context: "Infinity Hacks, solo",
     stack: "Python, Gemini, WebSocket, React",
@@ -547,6 +560,9 @@ export const moreWork: IndexEntry[] = [
   },
   {
     title: "AI Fairness Proxy (Nidhi AI)",
+    glyph: "p(x)",
+    short: "Sits in front of a deployed model, finds features that stand in for protected attributes and neutralises them.",
+    featured: true,
     what: "A proxy that sits in front of a deployed model and catches bias. Gemini infers which input features act as stand-ins for protected attributes, a mitigation layer neutralises them before prediction, and a live dashboard audits every decision. Demonstrated on a deliberately biased logistic-regression model trained on the UCI Adult income data, with alerts streamed to BigQuery and Pub/Sub.",
     context: "Google Developer Hackathon 2026",
     stack: "Python, FastAPI, scikit-learn, Gemini, BigQuery, Pub/Sub, React",
@@ -556,6 +572,7 @@ export const moreWork: IndexEntry[] = [
   },
   {
     title: "Email Daily Digest",
+    short: "Browser extension that summarises the last day of Gmail with a local Llama 3.2.",
     what: "Browser extension that summarises the last 24 hours of Gmail with a local Llama 3.2 model through Ollama. A small FastAPI service starts silently with Windows.",
     context: "Personal",
     stack: "Python, FastAPI, Gmail API, Ollama, Chrome extension (Manifest V3)",
@@ -565,6 +582,9 @@ export const moreWork: IndexEntry[] = [
   },
   {
     title: "OmniEye",
+    glyph: "A*",
+    short: "Camera placements, blind spots and intruder paths from a phone 3D scan. My fork of a Hacktech 2026 team's project.",
+    featured: true,
     what: "Security planning for indoor spaces: upload a phone 3D scan and get camera placements, blind spots, glare risk across the day and A* intruder paths, with an LLM scoring how important each room is. My fork of a Hacktech 2026 team's project, Sentinel, adds free OpenAI-compatible models, a cross-platform dev setup and error handling that keeps raw phone scans usable.",
     context: "Smart India Hackathon, built on another team's project",
     stack: "Next.js, Three.js, FastAPI, trimesh, Llama 3.3 via Groq",
@@ -574,6 +594,7 @@ export const moreWork: IndexEntry[] = [
   },
   {
     title: "EduLegis.AI",
+    short: "Question answering over UGC and AICTE education regulations.",
     what: "Question answering over UGC and AICTE education regulations, with retrieval from a vector store of the policy documents.",
     context: "Hacksprint 2.0",
     stack: "FastAPI, ChromaDB, Gemini, React",
@@ -582,6 +603,7 @@ export const moreWork: IndexEntry[] = [
   },
   {
     title: "CiviBridge",
+    short: "Voice-first caseworker that helps citizens find and apply for government benefits.",
     what: "Voice-first civic caseworker that helps citizens find and apply for government benefits, with multilingual support and a WhatsApp channel.",
     context: "AI for Bharat",
     stack: "React, speech recognition, WhatsApp",
@@ -590,6 +612,7 @@ export const moreWork: IndexEntry[] = [
   },
   {
     title: "Vehicle Care AI and CarCompass",
+    short: "Predictive maintenance dashboard on a Lovable scaffold; I built the live telemetry simulation behind it.",
     what: "Predictive maintenance dashboard for automotive manufacturers, plus CarCompass, a companion app for car owners. Both were scaffolded with Lovable; I added the real-time vehicle telemetry simulation that drives the dashboard.",
     context: "EY Techathon 6.0",
     stack: "React, TypeScript, Vite",
@@ -599,6 +622,7 @@ export const moreWork: IndexEntry[] = [
   },
   {
     title: "Forge",
+    short: "AI fitness PWA with photo calorie tracking and adaptive plans, on free tiers only.",
     what: "Personal AI fitness PWA: food-photo calorie tracking, adaptive TDEE, training and meal plans, and a daily brief, on free tiers only.",
     context: "Personal",
     stack: "React, Fastify, Firestore, Gemini, Zod",
@@ -607,6 +631,7 @@ export const moreWork: IndexEntry[] = [
   },
   {
     title: "NetFlow",
+    short: "Simulator that follows one web request through DNS, ARP, NAPT, BGP, TCP, TLS and HTTP.",
     what: "Interactive simulator that follows a web request through DNS, ARP, NAPT, BGP, TCP, TLS and HTTP.",
     context: "Computer Networks course, team of three",
     stack: "Web",
@@ -616,6 +641,8 @@ export const moreWork: IndexEntry[] = [
   },
   {
     title: "Stage Unreal website",
+    glyph: "www",
+    short: "The studio's website, rebuilt: services, training, equipment and credits.",
     what: "The studio's website, rebuilt from scraped content of the old site: services, training, equipment and credits.",
     context: "Stage Unreal",
     stack: "Web",
@@ -625,6 +652,7 @@ export const moreWork: IndexEntry[] = [
   },
   {
     title: "MRG Consultancy website",
+    short: "Consultancy site with a Gemini tool that turns a business idea into a launch plan.",
     what: "Website for a Chennai tax and company-registration consultancy, with a Gemini-powered tool that turns a business idea into a launch plan: names, a compliance checklist for Indian law and next steps.",
     context: "Client work",
     stack: "React, Vite, Tailwind CSS, Framer Motion, Gemini",

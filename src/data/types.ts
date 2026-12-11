@@ -56,6 +56,9 @@ export interface Project {
 
 export interface IndexEntry {
   title: string;
+  short: string; // one line for the bento tile
+  featured?: boolean; // wide tile
+  glyph?: string; // decorative type on wide tiles
   what: string;
   context: string;
   stack: string;
