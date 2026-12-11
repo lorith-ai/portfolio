@@ -8,12 +8,14 @@ import { moreWork, projects } from "../data/projects";
 import { Showreel } from "../components/StudioMedia";
 import { education, experience, expertise, filmWork, recognition, site } from "../data/site";
 import { useMeta } from "../lib/meta";
+import { useHomeScenes } from "../lib/scenes";
 import { Link } from "../lib/router";
 
 const STATEMENT = "I build intelligent systems and the software that puts them to work: on set, on screen and on a laptop GPU.";
 
 export function Home() {
   useMeta("Lorith Karthikeyan, AI/ML engineer", site.description, "/");
+  useHomeScenes();
   return (
     <>
       <Hero />
@@ -38,7 +40,7 @@ function Hero() {
 
   // Pointer parallax: write CSS variables directly, no React re-render per move.
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse") return;
+    if (e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const el = stage.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
@@ -129,7 +131,7 @@ function Reel() {
     const track = e.currentTarget;
     const card = (e.target as HTMLElement).closest("li");
     if (!sec || !card) return;
-    const max = track.scrollWidth - window.innerWidth + 96;
+    const max = track.scrollWidth - window.innerWidth;
     if (max <= 0) return;
     const progress = Math.min(1, Math.max(0, (card.offsetLeft - 48) / max));
     const top = sec.getBoundingClientRect().top + window.scrollY;

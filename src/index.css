@@ -118,10 +118,12 @@ main:focus { outline: none; }
 .status-dot.is-live { background: var(--color-key); border-color: var(--color-key); }
 
 /* ---------- Hero: a green screen that keys out ---------- */
-.hero { position: relative; height: 150svh; min-height: 900px; }
+.hero { position: relative; height: 150svh; min-height: 900px; --p: 0; --key: 0; --flip: 0; --s1: 1; --s2: 0; --s3: 0; }
 .hero-stage { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; --mx: 0; --my: 0; }
 .hero-comp, .hero-green { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero-green { background: var(--color-key); }
+.hero-green { background: var(--color-key); clip-path: inset(0 0 0 calc(var(--key) * 100%)); }
+.hero-comp { scale: calc(1.35 - 0.35 * var(--p)); }
+.hero-name, .hero-copy, .hero-hint { color: color-mix(in srgb, var(--color-paper) calc(var(--flip) * 100%), var(--color-ink)) !important; }
 .hero-name {
   position: absolute; left: 0; right: 0; top: 14%; margin: 0; text-align: center; color: var(--color-ink);
   font-stretch: 125%; font-weight: 900; font-size: clamp(4rem, 19vw, 18rem); line-height: 0.8; letter-spacing: -0.045em;
@@ -130,6 +132,7 @@ main:focus { outline: none; }
 .hero-me {
   position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; height: 86%; width: auto; max-width: none;
   transform-origin: 50% 100%; translate: calc(var(--mx) * 12px) calc(var(--my) * 6px);
+  transform: translateY(calc(var(--p) * -5%)) scale(calc(1 - 0.08 * var(--p)));
   -webkit-mask-image: linear-gradient(#000 74%, transparent 99%); mask-image: linear-gradient(#000 74%, transparent 99%);
 }
 .hero-front {
@@ -142,7 +145,9 @@ main:focus { outline: none; }
 .hero-copy { position: absolute; left: var(--gutter); bottom: 2.5rem; max-width: 26rem; color: var(--color-ink); }
 .hero-step { position: relative; font-size: 0.85rem; margin: 0 0 0.4rem; min-height: 1.4em; }
 .hero-step span { position: absolute; left: 0; top: 0; white-space: nowrap; }
-.hero-step .s2, .hero-step .s3 { opacity: 0; }
+.hero-step .s1 { opacity: var(--s1); }
+.hero-step .s2 { opacity: var(--s2); }
+.hero-step .s3 { opacity: var(--s3); }
 .hero-lede { font-size: 1.2rem; line-height: 1.3; font-weight: 500; margin: 0 0 1rem; }
 .hero-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
 .hero-actions a { background: var(--color-ink); color: var(--color-paper); }
@@ -175,7 +180,7 @@ main:focus { outline: none; }
 .reel-stage { position: sticky; top: 0; height: 100svh; min-height: 640px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 2.25rem; }
 .reel-head { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 3rem; flex-wrap: wrap; gap: 1rem; }
 .reel-head p { margin: 0; max-width: 34ch; }
-.reel-track { list-style: none; margin: 0; padding: 0 3rem; display: flex; gap: 1.75rem; width: max-content; }
+.reel-track { list-style: none; margin: 0; padding: 0 3rem; display: flex; gap: 1.75rem; width: max-content; will-change: transform; }
 .card { flex: none; width: 27rem; }
 .card.is-wide { width: 36.5rem; }
 .card a { display: block; text-decoration: none; }
@@ -320,21 +325,7 @@ main:focus { outline: none; }
 /* ---------- Scroll-driven motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .hero { view-timeline-name: --hero; }
-    .hero-green, .hero-comp, .hero-name, .hero-me, .hero-step span, .hero-copy, .hero-hint {
-      animation-timing-function: linear; animation-fill-mode: both;
-      animation-timeline: --hero; animation-range: contain 0% contain 100%;
-    }
-    .hero-green { animation-name: key-out; }
-    .hero-comp { animation-name: comp-in; }
-    .hero-name, .hero-copy, .hero-hint { animation-name: name-flip; }
-    .hero-me { animation-name: me-up; }
-    .hero-step .s1 { animation-name: step-1; }
-    .hero-step .s2 { animation-name: step-2; }
-    .hero-step .s3 { animation-name: step-3; }
     .word { animation: reveal linear both; animation-timeline: view(); animation-range: var(--r); }
-    .reel { view-timeline-name: --reel; }
-    .reel-track { animation: track linear both; animation-timeline: --reel; animation-range: contain 0% contain 100%; }
     .count { animation: count linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
     .parallax { animation: parallax linear both; animation-timeline: view(); }
     .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
@@ -349,14 +340,7 @@ main:focus { outline: none; }
   html { scroll-behavior: auto; }
 }
 @keyframes key-out { 0%, 30% { clip-path: inset(0 0 0 0); } 62%, 100% { clip-path: inset(0 0 0 100%); } }
-@keyframes comp-in { from { scale: 1.35; } to { scale: 1; } }
-@keyframes name-flip { 0%, 40% { color: var(--color-ink); } 62%, 100% { color: var(--color-paper); } }
-@keyframes me-up { to { transform: translateY(-5%) scale(0.92); } }
-@keyframes step-1 { 0%, 26% { opacity: 1; } 32%, 100% { opacity: 0; } }
-@keyframes step-2 { 0%, 28% { opacity: 0; } 34%, 56% { opacity: 1; } 62%, 100% { opacity: 0; } }
-@keyframes step-3 { 0%, 58% { opacity: 0; } 66%, 100% { opacity: 1; } }
 @keyframes reveal { from { opacity: 0.14; } }
-@keyframes track { to { transform: translateX(calc(-100% + 100vw - 6rem)); } }
 @keyframes count { from { --n: 0; } }
 @keyframes parallax { from { transform: translateY(-10%) scale(1.22); } to { transform: translateY(10%) scale(1.22); } }
 @keyframes rise { from { opacity: 0; transform: translateY(60px); } }
